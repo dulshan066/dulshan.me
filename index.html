@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth scroll-pt-24">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dulshan Kokila | Software Engineer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#050814',
+                            card: 'rgba(15, 23, 42, 0.6)',
+                            primary: '#3b82f6',
+                            secondary: '#8b5cf6',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #050814;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(139, 92, 246, 0.15) 0px, transparent 50%);
+            background-attachment: fixed;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism & Borders */
+        .glass-panel {
+            background: var(--tw-colors-brand-card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #3b82f6, #8b5cf6, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: gradientMove 5s ease infinite;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Scroll Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hover Effects for Cards & Profile */
+        .project-card, .profile-container {
+            transition: all 0.4s ease;
+            position: relative;
+        }
+        .project-card:hover, .profile-container:hover {
+            transform: translateY(-10px);
+            border-color: rgba(59, 130, 246, 0.5);
+            box-shadow: 0 20px 40px -15px rgba(59, 130, 246, 0.2);
+        }
+
+        /* The Advanced Border Effect */
+        .project-card::before, .profile-container::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 2px;
+            background: linear-gradient(to right, #3b82f6, #8b5cf6);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+        }
+        .project-card:hover::before, .profile-container:hover::before {
+            opacity: 1;
+        }
+
+        /* Active Nav Link Marker */
+        .nav-link.active-link {
+            color: #3b82f6;
+            font-weight: 700;
+        }
+
+        /* Typing Cursor Blink */
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 1s step-end infinite;
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #050814; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3b82f6; }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-primary selection:text-white relative">
+
+    <nav class="fixed w-full top-0 z-50 glass-panel border-b-0 border-white/5 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#home" class="text-2xl font-black tracking-tighter z-50 relative">
+                DULSHAN<span class="text-brand-primary">.</span>
+            </a>
+            
+            <div class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                <a href="#about" class="nav-link hover:text-brand-primary transition-colors relative z-50">About</a>
+                <a href="#skills" class="nav-link hover:text-brand-primary transition-colors relative z-50">Expertise</a>
+                <a href="#projects" class="nav-link hover:text-brand-primary transition-colors relative z-50">Work</a>
+                <a href="#contact" class="relative z-50 px-6 py-2.5 rounded-full bg-white/5 border border-white/10 hover:bg-brand-primary hover:border-brand-primary transition-all duration-300 shadow-lg shadow-black/20">
+                    Hire Me
+                </a>
+            </div>
+
+            <button id="mobile-menu-btn" class="md:hidden text-2xl text-white focus:outline-none z-50 relative">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="fixed inset-0 bg-brand-dark/95 backdrop-blur-xl z-40 flex flex-col items-center justify-center space-y-8 opacity-0 pointer-events-none transition-all duration-300 transform translate-x-full">
+            <a href="#about" class="mobile-link text-3xl font-bold hover:text-brand-primary transition-colors">About</a>
+            <a href="#skills" class="mobile-link text-3xl font-bold hover:text-brand-primary transition-colors">Expertise</a>
+            <a href="#projects" class="mobile-link text-3xl font-bold hover:text-brand-primary transition-colors">Work</a>
+            <a href="#contact" class="mobile-link px-8 py-3 rounded-full bg-brand-primary text-white font-bold text-xl mt-4">Hire Me</a>
+        </div>
+    </nav>
+
+    <section id="home" class="min-h-screen flex items-center pt-20 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 w-full relative z-10">
+            <div class="max-w-4xl reveal">
+                <div class="inline-block px-4 py-1.5 rounded-full border border-brand-primary/30 bg-brand-primary/10 text-brand-primary text-sm font-medium mb-6 backdrop-blur-md shadow-lg shadow-brand-primary/10 relative z-10">
+                    <span class="relative flex h-2 w-2 inline-block mr-2">
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-primary opacity-75"></span>
+                      <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-primary"></span>
+                    </span>
+                    Available for Software Engineering Internships
+                </div>
+                <h1 class="text-6xl md:text-8xl font-black tracking-tight mb-4 leading-[1.1] relative z-10">
+                    Building digital <br />
+                    <span class="gradient-text">experiences.</span>
+                </h1>
+                
+                <h2 class="text-2xl md:text-4xl font-bold text-white mb-6 h-10 md:h-12 relative z-10">
+                    I am a <span id="typing-text" class="text-brand-primary typing-cursor"></span>
+                </h2>
+
+                <p class="text-lg md:text-xl text-slate-400 max-w-2xl mb-10 leading-relaxed font-light relative z-10">
+                    I'm Dulshan Kokila Senavirathna, an IT Undergraduate and the Founder of <strong class="text-white font-medium">Vertex Digital</strong>. I engineer scalable, secure, and user-centric systems, specializing in the <strong class="text-brand-primary font-medium">MERN stack</strong> and modern <strong class="text-brand-secondary font-medium">AI integrations</strong>.
+                </p>
+                <div class="flex flex-wrap gap-5 items-center relative z-20">
+                    <a href="#projects" class="px-8 py-4 rounded-full bg-brand-primary text-white font-medium hover:bg-blue-600 transition-colors shadow-lg shadow-brand-primary/25">
+                        Explore My Work <i class="fas fa-arrow-right ml-2 text-sm"></i>
+                    </a>
+                    
+                    <a href="cv.pdf" download="Dulshan_Kokila_CV.pdf" target="_blank" rel="noopener noreferrer" class="px-8 py-4 rounded-full bg-white/5 border border-white/10 text-white font-medium hover:bg-white/10 hover:border-brand-secondary transition-all shadow-lg flex items-center">
+                        Download CV <i class="fas fa-file-pdf ml-2 text-brand-secondary"></i>
+                    </a>
+
+                    <div class="flex space-x-5 px-4">
+                        <a href="https://github.com/dulshan066" target="_blank" rel="noopener noreferrer" class="text-2xl text-slate-400 hover:text-white hover:-translate-y-1 transition-all"><i class="fab fa-github"></i></a>
+                        <a href="https://linkedin.com/in/dulshan-kokila-8962b829a" target="_blank" rel="noopener noreferrer" class="text-2xl text-slate-400 hover:text-[#0a66c2] hover:-translate-y-1 transition-all"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="absolute right-0 top-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand-primary/20 rounded-full blur-[120px] -z-10 pointer-events-none"></div>
+    </section>
+
+    <section id="about" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                
+                <div class="reveal">
+                    <h2 class="text-sm font-bold tracking-widest text-brand-primary uppercase mb-3"><i class="fas fa-user mr-2"></i> About Me</h2>
+                    <h3 class="text-4xl md:text-5xl font-bold mb-8">Bridging business needs with advanced technical solutions.</h3>
+                    <div class="space-y-6 text-slate-400 text-lg font-light leading-relaxed">
+                        <p>Currently completing my BSc (Hons) in Computing (Information Systems) at LNBTI in Sri Lanka, I have cultivated a strong foundation in both software engineering principles and real-world application building.</p>
+                        <p>Through founding <strong class="text-white">Vertex Digital</strong>, I've designed and deployed management software and full-stack solutions directly for local businesses. I am deeply passionate about leveraging the MERN stack for robust web architectures and integrating emerging AI technologies to build smarter, data-driven applications.</p>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-6 mt-10">
+                        <div class="glass-panel p-5 rounded-2xl hover:bg-white/5 transition-colors">
+                            <i class="fas fa-language text-brand-primary text-2xl mb-3"></i>
+                            <h4 class="text-white font-medium mb-1">Languages</h4>
+                            <p class="text-sm text-slate-400">English, Sinhala, Japanese</p>
+                        </div>
+                        <div class="glass-panel p-5 rounded-2xl hover:bg-white/5 transition-colors">
+                            <i class="fas fa-certificate text-brand-secondary text-2xl mb-3"></i>
+                            <h4 class="text-white font-medium mb-1">Certifications</h4>
+                            <p class="text-sm text-slate-400">Coursera: Python & Web Dev</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-center lg:justify-end reveal" style="transition-delay: 150ms;">
+                    <div class="glass-panel p-3 rounded-3xl profile-container w-full max-w-sm md:max-w-md lg:max-w-sm">
+                        <img src="pro.jpg" alt="Dulshan Kokila Senavirathna" class="w-full aspect-[4/5] object-cover rounded-2xl block shadow-lg shadow-black/50 relative z-10">
+                        <div class="p-4 pt-5 text-center relative z-10">
+                            <h4 class="text-white font-bold text-lg">Dulshan Kokila Senavirathna</h4>
+                            <p class="text-brand-primary font-medium text-sm">Software Engineer & Founder, Vertex Digital</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div id="skills" class="mt-24 glass-panel p-8 md:p-12 rounded-3xl reveal relative scroll-mt-24">
+                <h3 class="text-3xl font-bold mb-10 text-white relative z-10 flex items-center">
+                    <i class="fas fa-layer-group mr-4 text-brand-primary"></i> Technical Arsenal
+                </h3>
+                
+                <div class="grid md:grid-cols-2 gap-x-12 gap-y-10 relative z-10">
+                    
+                    <div>
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-code text-slate-500 mr-2"></i>
+                            <span class="text-white font-medium tracking-wide uppercase text-sm">Programming Languages</span>
+                        </div>
+                        <div class="flex flex-wrap gap-3">
+                            <span class="px-4 py-2 bg-white/5 border border-white/10 rounded-xl text-sm text-slate-300 hover:border-brand-primary hover:text-white hover:-translate-y-1 transition-all cursor-default shadow-sm">JavaScript</span>
+                            <span class="px-4 py-2 bg-white/5 border border-white/10 rounded-xl text-sm text-slate-300 hover:border-brand-primary hover:text-white hover:-translate-y-1 transition-all cursor-default shadow-sm">TypeScript</span>
+                            <span class="px-4 py-2 bg-white/5 border border-white/10 rounded-xl text-sm text-slate-300 hover:border-brand-primary hover:text-white hover:-translate-y-1 transition-all cursor-default shadow-sm">Python</span>
+                            <span class="px-4 py-2 bg-white/5 border border-white/10 rounded-xl text-sm text-slate-300 hover:border-brand-primary hover:text-white hover:-translate-y-1 transition-all cursor-default shadow-sm">PHP</span>
+                            <span class="px-4 py-2 bg-white/5 border border-white/10 rounded-xl text-sm text-slate-300 hover:border-brand-primary hover:text-white hover:-translate-y-1 transition-all cursor-default shadow-sm">Kotlin</span>
+                            <span class="px-4 py-2 bg-white/5 border border-white/10 rounded-xl text-sm text-slate-300 hover:border-brand-primary hover:text-white hover:-translate-y-1 transition-all cursor-default shadow-sm">Java</span>
+                            <span class="px-4 py-2 bg-white/5 border border-white/10 rounded-xl text-sm text-slate-300 hover:border-brand-primary hover:text-white hover:-translate-y-1 transition-all cursor-default shadow-sm">C/C++</span>
+                            <span class="px-4 py-2 bg-white/5 border border-white/10 rounded-xl text-sm text-slate-300 hover:border-brand-primary hover:text-white hover:-translate-y-1 transition-all cursor-default shadow-sm">SQL</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-globe text-brand-primary mr-2"></i>
+                            <span class="text-white font-medium tracking-wide uppercase text-sm">MERN Stack & Web Frameworks</span>
+                        </div>
+                        <div class="flex flex-wrap gap-3">
+                            <span class="px-4 py-2 bg-brand-primary/10 border border-brand-primary/30 rounded-xl text-sm text-white font-medium hover:bg-brand-primary hover:-translate-y-1 transition-all cursor-default shadow-sm">React.js</span>
+                            <span class="px-4 py-2 bg-brand-primary/10 border border-brand-primary/30 rounded-xl text-sm text-white font-medium hover:bg-brand-primary hover:-translate-y-1 transition-all cursor-default shadow-sm">Node.js</span>
+                            <span class="px-4 py-2 bg-brand-primary/10 border border-brand-primary/30 rounded-xl text-sm text-white font-medium hover:bg-brand-primary hover:-translate-y-1 transition-all cursor-default shadow-sm">Express.js</span>
+                            <span class="px-4 py-2 bg-white/5 border border-white/10 rounded-xl text-sm text-slate-300 hover:border-brand-primary hover:text-white hover:-translate-y-1 transition-all cursor-default shadow-sm">Next.js</span>
+                            <span class="px-4 py-2 bg-white/5 border border-white/10 rounded-xl text-sm text-slate-300 hover:border-brand-primary hover:text-white hover:-translate-y-1 transition-all cursor-default shadow-sm">Laravel</span>
+                            <span class="px-4 py-2 bg-white/5 border border-white/10 rounded-xl text-sm text-slate-300 hover:border-brand-primary hover:text-white hover:-translate-y-1 transition-all cursor-default shadow-sm">Tailwind CSS</span>
+                            <span class="px-4 py-2 bg-white/5 border border-white/10 rounded-xl text-sm text-slate-300 hover:border-brand-primary hover:text-white hover:-translate-y-1 transition-all cursor-default shadow-sm">RESTful APIs</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-robot text-brand-secondary mr-2"></i>
+                            <span class="text-white font-medium tracking-wide uppercase text-sm">AI & Emerging Tech</span>
+                        </div>
+                        <div class="flex flex-wrap gap-3">
+                            <span class="px-4 py-2 bg-brand-secondary/10 border border-brand-secondary/30 rounded-xl text-sm text-white font-medium hover:bg-brand-secondary hover:-translate-y-1 transition-all cursor-default shadow-sm">AI Integration</span>
+                            <span class="px-4 py-2 bg-brand-secondary/10 border border-brand-secondary/30 rounded-xl text-sm text-white font-medium hover:bg-brand-secondary hover:-translate-y-1 transition-all cursor-default shadow-sm">OpenAI API</span>
+                            <span class="px-4 py-2 bg-white/5 border border-white/10 rounded-xl text-sm text-slate-300 hover:border-brand-secondary hover:text-white hover:-translate-y-1 transition-all cursor-default shadow-sm">Machine Learning</span>
+                            <span class="px-4 py-2 bg-white/5 border border-white/10 rounded-xl text-sm text-slate-300 hover:border-brand-secondary hover:text-white hover:-translate-y-1 transition-all cursor-default shadow-sm">Prompt Engineering</span>
+                            <span class="px-4 py-2 bg-white/5 border border-white/10 rounded-xl text-sm text-slate-300 hover:border-brand-secondary hover:text-white hover:-translate-y-1 transition-all cursor-default shadow-sm">IoT / Arduino</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-database text-pink-500 mr-2"></i>
+                            <span class="text-white font-medium tracking-wide uppercase text-sm">Databases & Tools</span>
+                        </div>
+                        <div class="flex flex-wrap gap-3">
+                            <span class="px-4 py-2 bg-pink-500/10 border border-pink-500/30 rounded-xl text-sm text-white font-medium hover:bg-pink-500 hover:-translate-y-1 transition-all cursor-default shadow-sm">MongoDB</span>
+                            <span class="px-4 py-2 bg-white/5 border border-white/10 rounded-xl text-sm text-slate-300 hover:border-pink-500 hover:text-white hover:-translate-y-1 transition-all cursor-default shadow-sm">PostgreSQL</span>
+                            <span class="px-4 py-2 bg-white/5 border border-white/10 rounded-xl text-sm text-slate-300 hover:border-pink-500 hover:text-white hover:-translate-y-1 transition-all cursor-default shadow-sm">MySQL</span>
+                            <span class="px-4 py-2 bg-white/5 border border-white/10 rounded-xl text-sm text-slate-300 hover:border-pink-500 hover:text-white hover:-translate-y-1 transition-all cursor-default shadow-sm">Git & GitHub</span>
+                            <span class="px-4 py-2 bg-white/5 border border-white/10 rounded-xl text-sm text-slate-300 hover:border-pink-500 hover:text-white hover:-translate-y-1 transition-all cursor-default shadow-sm">Docker</span>
+                            <span class="px-4 py-2 bg-white/5 border border-white/10 rounded-xl text-sm text-slate-300 hover:border-pink-500 hover:text-white hover:-translate-y-1 transition-all cursor-default shadow-sm">AWS</span>
+                            <span class="px-4 py-2 bg-white/5 border border-white/10 rounded-xl text-sm text-slate-300 hover:border-pink-500 hover:text-white hover:-translate-y-1 transition-all cursor-default shadow-sm">Android Studio</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="projects" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-20 reveal">
+                <h2 class="text-sm font-bold tracking-widest text-brand-secondary uppercase mb-3"><i class="fas fa-briefcase mr-2"></i> Portfolio</h2>
+                <h3 class="text-4xl md:text-5xl font-bold">Featured Projects</h3>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <div class="glass-panel p-8 rounded-3xl project-card relative flex flex-col h-full reveal group">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-primary/20 flex items-center justify-center mb-6 text-brand-primary text-2xl group-hover:scale-110 transition-transform relative z-10">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold text-white mb-3 relative z-10">Secure Jewelry Management</h4>
+                    <p class="text-slate-400 font-light leading-relaxed mb-6 flex-grow relative z-10">
+                        A robust management system utilizing the MERN stack for jewelry businesses to securely handle inventory, monitor high-value transactions, and enforce security tracking.
+                    </p>
+                    <div class="flex items-center justify-between mt-auto relative z-20">
+                        <div class="flex gap-2">
+                            <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+                            <span class="w-2 h-2 rounded-full bg-purple-500"></span>
+                        </div>
+                        <a href="https://github.com/dulshan066/SJM--Ai-Studio" target="_blank" rel="noopener noreferrer" class="text-white hover:text-brand-primary transition-colors flex items-center text-sm font-medium relative z-20 cursor-pointer">
+                            View Source <i class="fab fa-github ml-2 text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="glass-panel p-8 rounded-3xl project-card relative flex flex-col h-full reveal group" style="transition-delay: 100ms;">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-secondary/20 flex items-center justify-center mb-6 text-brand-secondary text-2xl group-hover:scale-110 transition-transform relative z-10">
+                        <i class="fas fa-cash-register"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold text-white mb-3 relative z-10">TechHub POS System</h4>
+                    <p class="text-slate-400 font-light leading-relaxed mb-6 flex-grow relative z-10">
+                        Designed and developed an end-to-end Point of Sale system streamlining sales, product inventory, and generating detailed customer transaction reports.
+                    </p>
+                    <div class="flex items-center justify-between mt-auto relative z-20">
+                        <div class="flex gap-2">
+                            <span class="w-2 h-2 rounded-full bg-green-500"></span>
+                            <span class="w-2 h-2 rounded-full bg-yellow-500"></span>
+                        </div>
+                        <a href="https://github.com/dulshan066/techhub-pos" target="_blank" rel="noopener noreferrer" class="text-white hover:text-brand-secondary transition-colors flex items-center text-sm font-medium relative z-20 cursor-pointer">
+                            View Source <i class="fab fa-github ml-2 text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="glass-panel p-8 rounded-3xl project-card relative flex flex-col h-full reveal group" style="transition-delay: 200ms;">
+                    <div class="w-14 h-14 rounded-2xl bg-pink-500/20 flex items-center justify-center mb-6 text-pink-500 text-2xl group-hover:scale-110 transition-transform relative z-10">
+                        <i class="fas fa-futbol"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold text-white mb-3 relative z-10">Ground Booking System</h4>
+                    <p class="text-slate-400 font-light leading-relaxed mb-6 flex-grow relative z-10">
+                        A full-stack web application built with PHP and PostgreSQL for seamless booking and management of sports grounds, complete with an administrative dashboard.
+                    </p>
+                    <div class="flex items-center justify-between mt-auto relative z-20">
+                        <div class="flex gap-2 text-xs text-slate-500 font-medium">
+                            PHP • PostgreSQL
+                        </div>
+                        <a href="https://github.com/dulshan066/Ground-manage" target="_blank" rel="noopener noreferrer" class="text-white hover:text-pink-500 transition-colors flex items-center text-sm font-medium relative z-20 cursor-pointer">
+                            View Source <i class="fab fa-github ml-2 text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="glass-panel p-8 rounded-3xl project-card relative flex flex-col h-full reveal group lg:col-span-3 lg:w-2/3 mx-auto" style="transition-delay: 300ms;">
+                    <div class="flex flex-col md:flex-row items-center gap-8 relative z-10">
+                        <div class="w-16 h-16 shrink-0 rounded-2xl bg-emerald-500/20 flex items-center justify-center text-emerald-500 text-3xl group-hover:scale-110 transition-transform">
+                            <i class="fas fa-recycle"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-2xl font-bold text-white mb-2">Smart Waste Sorting System (Hardware/IoT)</h4>
+                            <p class="text-slate-400 font-light leading-relaxed mb-4">
+                                Built an intelligent dustbin using Arduino and AI that detects and categorizes waste automatically using integrated sensors and servo mechanisms.
+                            </p>
+                            <div class="flex gap-4 text-sm font-medium text-emerald-500">
+                                <span class="bg-emerald-500/10 px-3 py-1 rounded-md"><i class="fas fa-microchip mr-1"></i> Arduino</span>
+                                <span class="bg-emerald-500/10 px-3 py-1 rounded-md"><i class="fas fa-robot mr-1"></i> AI Integration</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-32 relative overflow-hidden">
+        <div class="max-w-4xl mx-auto px-6 text-center reveal">
+            <h2 class="text-5xl md:text-7xl font-black mb-8 relative z-10">Let's build something <span class="gradient-text">together.</span></h2>
+            <p class="text-xl text-slate-400 font-light mb-12 max-w-2xl mx-auto relative z-10">
+                I am actively seeking software engineering internships and am open to discussing new projects, freelance opportunities, or creative ideas.
+            </p>
+            
+            <div class="flex flex-col md:flex-row items-center justify-center gap-6 mb-16 relative z-20">
+                <a href="mailto:kokiladulshan021@gmail.com" class="glass-panel px-8 py-4 rounded-full text-white font-medium hover:-translate-y-1 hover:border-brand-primary transition-all flex items-center w-full md:w-auto justify-center group shadow-lg cursor-pointer">
+                    <i class="fas fa-envelope text-brand-primary mr-3 text-xl group-hover:scale-110 transition-transform"></i> Email Me
+                </a>
+                <a href="tel:+94765703520" class="glass-panel px-8 py-4 rounded-full text-white font-medium hover:-translate-y-1 hover:border-brand-secondary transition-all flex items-center w-full md:w-auto justify-center group shadow-lg cursor-pointer">
+                    <i class="fas fa-phone text-brand-secondary mr-3 text-xl group-hover:scale-110 transition-transform"></i> Call Me
+                </a>
+                
+                <a href="cv.pdf" download="Dulshan_Kokila_CV.pdf" target="_blank" rel="noopener noreferrer" class="glass-panel px-8 py-4 rounded-full text-white font-medium hover:-translate-y-1 hover:border-pink-500 transition-all flex items-center w-full md:w-auto justify-center group shadow-lg cursor-pointer">
+                    <i class="fas fa-download text-pink-500 mr-3 text-xl group-hover:scale-110 transition-transform"></i> Resume
+                </a>
+            </div>
+
+            <div class="text-slate-500 text-sm relative z-10">
+                <p><i class="fas fa-map-marker-alt mr-2"></i> No 95, Ukuwela, Matale, Sri Lanka</p>
+            </div>
+        </div>
+        
+        <div class="absolute left-1/2 bottom-0 -translate-x-1/2 w-full max-w-3xl h-64 bg-brand-secondary/20 rounded-t-[100%] blur-[100px] -z-10 pointer-events-none"></div>
+    </section>
+
+    <footer class="py-8 border-t border-white/5 text-center text-slate-500 text-sm font-light relative z-10">
+        <p>© 2026 Dulshan Kokila Senavirathna. All rights reserved.</p>
+    </footer>
+
+    <a href="#home" id="back-to-top" class="fixed bottom-8 right-8 w-12 h-12 bg-brand-primary text-white rounded-full flex items-center justify-center text-xl opacity-0 invisible hover:bg-blue-600 transition-all duration-300 shadow-lg shadow-brand-primary/30 z-40 transform translate-y-4">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <script>
+        // 1. Mobile Menu Logic
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        let isMenuOpen = false;
+
+        function toggleMenu() {
+            isMenuOpen = !isMenuOpen;
+            if (isMenuOpen) {
+                mobileMenu.classList.remove('opacity-0', 'pointer-events-none', 'translate-x-full');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-times"></i>';
+                document.body.style.overflow = 'hidden'; 
+            } else {
+                mobileMenu.classList.add('opacity-0', 'pointer-events-none', 'translate-x-full');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                document.body.style.overflow = '';
+            }
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMenu);
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', toggleMenu);
+        });
+
+        // 2. Navbar & Back to Top Scroll Effect
+        const navbar = document.getElementById('navbar');
+        const backToTop = document.getElementById('back-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-brand-dark/80', 'shadow-lg');
+            } else {
+                navbar.classList.remove('bg-brand-dark/80', 'shadow-lg');
+            }
+
+            if (window.scrollY > 500) {
+                backToTop.classList.remove('opacity-0', 'invisible', 'translate-y-4');
+                backToTop.classList.add('opacity-100', 'visible', 'translate-y-0');
+            } else {
+                backToTop.classList.add('opacity-0', 'invisible', 'translate-y-4');
+                backToTop.classList.remove('opacity-100', 'visible', 'translate-y-0');
+            }
+        });
+
+        // 3. Scroll Reveal Animation Observer
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            root: null,
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        });
+
+        revealElements.forEach(element => revealObserver.observe(element));
+
+        // 4. Typing Effect Logic - Updated with MERN and AI
+        const roles = ["Software Engineer.", "MERN Stack Developer.", "AI Enthusiast.", "Full-Stack Developer.", "Founder."];
+        let roleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typingTextElement = document.getElementById("typing-text");
+
+        function typeEffect() {
+            const currentRole = roles[roleIndex];
+            
+            if (isDeleting) {
+                typingTextElement.textContent = currentRole.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingTextElement.textContent = currentRole.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let typeSpeed = isDeleting ? 50 : 100;
+
+            if (!isDeleting && charIndex === currentRole.length) {
+                typeSpeed = 2000;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+                typeSpeed = 500;
+            }
+
+            setTimeout(typeEffect, typeSpeed);
+        }
+        
+        setTimeout(typeEffect, 1000);
+
+        // 5. Active Link Highlighting on Scroll
+        const sections = document.querySelectorAll("section");
+        const navLinks = document.querySelectorAll(".nav-link");
+
+        window.addEventListener("scroll", () => {
+            let current = "";
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 200)) {
+                    current = section.getAttribute("id");
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove("active-link");
+                if (link.getAttribute("href").includes(current)) {
+                    link.classList.add("active-link");
+                }
+            });
+        });
+    </script>
+</body>
+</html>
